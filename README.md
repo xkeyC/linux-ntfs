@@ -52,6 +52,10 @@ Every run works on a fresh copy of one of them, made with
 distro kernel that has virtio as modules, pass them with `-e` (see
 `mkinitramfs.sh`).
 
+`mount-bc` needs a volume with bad clusters. Copy `tpl-empty.img` to its
+own directory, run `scripts/mkbadclus.py DIR/tpl-empty.img 12 --mark-used`
+on it, and pass that directory as the image directory.
+
 Each run prints one line:
 
     spread-base-KILL: ro_after_trial=2 | ntfsck: 5 errors left (errors:5, fixed:0)
@@ -75,6 +79,7 @@ ntfsck output.
 | `write` | `dd bs=1M count=400 conv=fsync` | cluster allocation during writeback |
 | `stream` | rewriting 100 bytes in each page of an 8 MiB named stream through `NTFS_IOC_STREAM_WRITE` | read-modify-write of a non-resident named stream |
 | `mount` | `mount` | the mount-time reads of `$MFT`, `$MFTMirr`, `$LogFile`, `$AttrDef`, `$UpCase`, `$BadClus` |
+| `mount-bc` | `mount` of a volume with 12 bad clusters, once it waits in `ntfs_bitmap_check_used()` | the `$Bitmap` reads of the `$BadClus` check at mount |
 | `eio` | `rm` as in `spread`, while reads are delayed by dm-delay and then failed with `fail_make_request` | a read that is interrupted and then fails |
 
 ## Results in logs/
@@ -120,6 +125,20 @@ Earlier runs, in which only the lookups were kept from failing, also showed
 index damage after `dir-rm`: ntfsck reported "Subnode ... is not set on
 $BITMAP" and entries pointing to freed records.
 
+`logs/v7.3.8/` (7.3.y backport v1): v7.3.8 with `kernel/vm.config`. `base`
+is v7.3.8 and `fix` is the backport. The results match `logs/ntfs-next/`,
+and the killed `mount` failed in all 20 base runs and mounted read-write
+in all 20 fix runs.
+
+`logs/v7.3.8-queue/` (7.3.y backport v2): v7.3.8 plus the 7.3 stable queue
+at ac7ae99136, which adds the `$BadClus` check. `base` is the queue, `v1`
+is backport v1 on it, and `fix` is backport v2. The other scenarios match
+`logs/v7.3.8/`.
+
+| scenario | base | v1 | fix |
+|---|---|---|---|
+| mount-bc | read-only in run 1, `Failed to initialize $BadClus (-4)` | the same | mounted read-write in all 20 runs (KILL and TERM) |
+
 ## Limits
 
 - The runs depend on timing. The kill delays vary per run, but whether a
@@ -127,3 +146,4 @@ $BITMAP" and entries pointing to freed records.
 - `dir-create` never reached an index insert or split, because the kill
   always landed in the lookup that precedes it.
 - Only QEMU virtio disks were tested.
+- `mount-bc` polls `/proc/PID/stack`, so the kernel needs `CONFIG_STACKTRACE`.

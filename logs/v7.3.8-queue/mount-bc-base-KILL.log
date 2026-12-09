@@ -1,0 +1,11 @@
+=== trial 1: hit=1
+=== trial 1: mounted ro
+=== RESULT module=base scen=mount-bc signal=KILL ro_after_trial=1
+      1 ntfs: volume contains 12 bad clusters, dev vda
+      1 ntfs: Entering ntfs_put_super, dev vda
+      1 ntfs: (device vda): load_system_files(): Failed to initialize $BadClus (-4). Mounting read-only. Run fsck.ntfs or chkdsk.
+      1 Unknown kernel command line parameters "ntfsmod=base scen=mount-bc sig=KILL n=20", will be passed to user space.
+      1 Kernel command line: console=ttyS0 rdinit=/init panic=-1 loglevel=4 ntfsmod=base scen=mount-bc sig=KILL n=20
+      1 Command line: console=ttyS0 rdinit=/init panic=-1 loglevel=4 ntfsmod=base scen=mount-bc sig=KILL n=20
+      1     ntfsmod=base
+=== umount ok

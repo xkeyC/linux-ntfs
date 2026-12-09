@@ -100,6 +100,19 @@ for t in $(seq 1 $N); do
     ntfs-stream poke /mnt/sf s 2048 2>/dev/null & pid=$!
     usleep $(delay_us 30000 $t 300000); kill_and_check $pid
     echo "=== trial $t: stream write interrupted" ;;
+  mount-bc)   # kill mount(8) once it waits in ntfs_bitmap_check_used() ($BadClus check)
+    umount /mnt; fresh
+    mount -t ntfs -o errors=remount-ro $DEV /mnt & pid=$!
+    hit=0; i=0
+    while alive $pid && [ $i -lt 100000 ]; do
+      if grep -q ntfs_bitmap_check_used /proc/$pid/stack 2>/dev/null; then hit=1; break; fi
+      i=$((i+1))
+    done
+    [ $hit = 1 ] && usleep $(( (t * 37000) % 250000 ))
+    echo "=== trial $t: hit=$hit"
+    kill_and_check $pid
+    if grep -q ' /mnt ntfs ' /proc/mounts; then echo "=== trial $t: mounted $(grep ' /mnt ntfs ' /proc/mounts | cut -d' ' -f4 | cut -d, -f1)"
+    else echo "=== trial $t: not mounted"; mount -t ntfs -o errors=remount-ro $DEV /mnt || { echo "=== REMOUNT FAILED"; break; }; fi ;;
   mount)      # kill mount(8) while the driver reads $MFTMirr, $LogFile, $AttrDef, $UpCase, $BadClus...
     umount /mnt; fresh
     mount -t ntfs -o errors=remount-ro $DEV /mnt & pid=$!

@@ -1,0 +1,48 @@
+=== trial 1: hit=1
+=== trial 1: mounted rw
+=== trial 2: hit=1
+=== trial 2: mounted rw
+=== trial 3: hit=1
+=== trial 3: mounted rw
+=== trial 4: hit=1
+=== trial 4: mounted rw
+=== trial 5: hit=1
+=== trial 5: mounted rw
+=== trial 6: hit=1
+=== trial 6: mounted rw
+=== trial 7: hit=1
+=== trial 7: mounted rw
+=== trial 8: hit=1
+=== trial 8: mounted rw
+=== trial 9: hit=1
+=== trial 9: mounted rw
+=== trial 10: hit=1
+=== trial 10: mounted rw
+=== trial 11: hit=1
+=== trial 11: mounted rw
+=== trial 12: hit=1
+=== trial 12: mounted rw
+=== trial 13: hit=1
+=== trial 13: mounted rw
+=== trial 14: hit=1
+=== trial 14: mounted rw
+=== trial 15: hit=1
+=== trial 15: mounted rw
+=== trial 16: hit=1
+=== trial 16: mounted rw
+=== trial 17: hit=1
+=== trial 17: mounted rw
+=== trial 18: hit=1
+=== trial 18: mounted rw
+=== trial 19: hit=1
+=== trial 19: mounted rw
+=== trial 20: hit=1
+=== trial 20: mounted rw
+=== RESULT module=fix scen=mount-bc signal=TERM ro_after_trial=none
+     21 ntfs: volume contains 12 bad clusters, dev vda
+     20 ntfs: Entering ntfs_put_super, dev vda
+      1 Unknown kernel command line parameters "ntfsmod=fix scen=mount-bc sig=TERM n=20", will be passed to user space.
+      1 Kernel command line: console=ttyS0 rdinit=/init panic=-1 loglevel=4 ntfsmod=fix scen=mount-bc sig=TERM n=20
+      1 Command line: console=ttyS0 rdinit=/init panic=-1 loglevel=4 ntfsmod=fix scen=mount-bc sig=TERM n=20
+      1     ntfsmod=fix
+=== umount ok

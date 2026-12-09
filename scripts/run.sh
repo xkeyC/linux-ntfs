@@ -13,7 +13,7 @@ case $scen in
 spread|eio) tpl=spread ;;
 bigfile) tpl=bigfile ;;
 dir-rm|dir-create|lookup) tpl=dir ;;
-falloc|write|stream|mount) tpl=empty ;;
+falloc|write|stream|mount|mount-bc) tpl=empty ;;
 *) echo "unknown scenario $scen"; exit 1 ;;
 esac
 mkdir -p "$out"
